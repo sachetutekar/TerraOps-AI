@@ -46,9 +46,10 @@ const I = (key, n) =>
       '"/>',
     n,
   );
-const names=["Overview","Ask Terra","Field atlas","Research","Data checks","Catalog"];
-const headings=["Walla Walla agriculture","Ask Terra","Field atlas","Research & sources","Data integrity","Metric catalog"];
-const icons=["grid","spark","atlas","book","review","land"];
+const names=["Overview","","Field Atlas","Research","Data checks","Catalog","Workflows"];
+const navOrder=[0,2,6,3,5,4];
+const headings=["Walla Walla agriculture","Ask Terra","Field atlas","Research & sources","Data integrity","Metric catalog","Workflows"];
+const icons=["grid","spark","atlas","book","review","land","review"];
 const questions=[
   "How many acres are mapped in Walla Walla?",
   "How many acres of wheat are mapped in Walla Walla?",
@@ -66,14 +67,15 @@ function go(p){
   page=p;seq++;render();window.scrollTo(0,0);
 }
 function render(){
-  $("nav").innerHTML=names.map((n,i)=>'<button data-page="'+i+'" class="'+(page===i?'current':'')+'" '+(page===i?'aria-current="page"':'')+' onclick="go('+i+')">'+I(icons[i])+esc(n)+'</button>').join("");
+  $("nav").innerHTML=navOrder.map(i=>'<button data-page="'+i+'" class="'+(page===i?'current':'')+'" '+(page===i?'aria-current="page"':'')+' onclick="go('+i+')">'+I(icons[i])+esc(names[i])+'</button>').join("");
   $("hero").hidden=page===2;$("main").hidden=page===2;$("atlas").hidden=page!==2;
   if(page===2){if(!$("atlas-frame").srcdoc)$("atlas-frame").srcdoc=mapDocument;return}
   $("heading").textContent=headings[page];
-  $("filters").innerHTML='<span class="asof">'+(page===0?'Washington, USA · WSDA 2025 release':page===1?'Cited metrics from WSDA and USDA':page===3?'WSDA · USDA NASS 2022':page===4?'WSDA inventory · USDA Census':'Canonical definitions · Version '+esc(data.catalog.version))+'</span>';
-  $("main").innerHTML=[overview,askPage,()=>'',researchPage,checksPage,catalogPage][page]()+footer();
+  $("filters").innerHTML='<span class="asof">'+(page===0?'Washington, USA · WSDA 2025 release':page===0?'Cited metrics from WSDA and USDA':page===3?'WSDA · USDA NASS 2022':page===4?'WSDA inventory · USDA Census':page===6?'Public agricultural reporting · Human review':'Canonical definitions · Version '+esc(data.catalog.version))+'</span>';
+  $("main").innerHTML=[overview,()=>'',()=>'',researchPage,checksPage,catalogPage,workflowPage][page]()+footer();
   if(page===0)drawChart();
   if(page===4)loadChecks();
+  if(page===6)loadWorkflows();
 }
 function stat(icon,label,value,note){
   return '<div class="card stat"><div class="align"><span class="symbol">'+I(icon)+'</span>'+esc(label)+'</div><span class="big">'+esc(value)+'</span><small>'+esc(note)+'</small></div>';
@@ -93,7 +95,7 @@ function overview(){
     stat("money","Agricultural product sales",mm(c.product_sales),"USDA · county total, 2022")+
     '</section><section class="pair"><div class="card"><div class="titlebar"><h2>Land-use inventory</h2><div class="toggle" aria-label="Chart dimension"><button id="crop-tab" onclick="setChart(\'crop\')">Land use</button><button id="irr-tab" onclick="setChart(\'irrigation\')">Irrigation</button></div></div><p class="muted sub">WSDA · largest categories by mapped acres</p><div id="crop-chart" class="crop-chart"></div>'+sourceLink(data.source.source_url,"WSDA source")+'</div>'+
     '<div class="card ask"><h2>'+I("spark",25)+' Ask Terra</h2><p class="muted">Explore the county with cited, governed metrics.</p>'+queryForm("overview-q","Ask about Walla Walla…","openAsk")+'<div class="examples"><small>TRY A QUESTION</small>'+suggestions(questions.slice(0,4),"openAsk")+'</div></div></section>'+
-    '<div class="scope-note"><span class="symbol">'+I("review")+'</span><div><strong>Source scope matters.</strong> WSDA mapped acres and USDA land in farms are different measures, from different reporting periods.</div><button onclick="go(4)">View data checks '+I("right")+'</button></div>'+
+    '<section id="ask-result" class="card" aria-live="polite" hidden></section><div class="scope-note"><span class="symbol">'+I("review")+'</span><div><strong>Source scope matters.</strong> WSDA mapped acres and USDA land in farms are different measures, from different reporting periods.</div><button onclick="go(4)">View data checks '+I("right")+'</button></div>'+
     '<section class="card"><div class="titlebar"><h2>Regional land-use breakdown</h2><div class="align wrap"><button onclick="go(2)" class="btn primary">'+I("atlas")+' Explore field atlas</button><button onclick="exportCrop()" class="btn">'+I("download")+' Export CSV</button></div></div><p class="muted sub">All '+data.crops.length+' reported WSDA land-use categories. Select a row to inspect the canonical metric.</p><div class="tablewrap inventory-table"><table><thead><tr><th>Land use</th><th>Records</th><th>Mapped acres</th><th>Share of mapped acres</th></tr></thead><tbody>'+data.crops.map((r,i)=>'<tr><td><button class="farm" onclick="inspectCrop('+i+')">'+I('leaf',16)+esc(r.label)+'</button></td><td>'+num(r.records)+'</td><td>'+num(r.acres,2)+'</td><td>'+percent(r.acres,data.mapped_acres)+'<div class="bar"><i style="width:'+100*r.acres/data.mapped_acres+'%"></i></div></td></tr>').join("")+'</tbody></table></div></section>'+
     '<section class="card census-panel"><div class="titlebar"><h2>County agriculture · USDA 2022</h2>'+sourceLink(c.source_url,"County profile · p. 1")+'</div><div class="stats census-stats">'+
     stat("farm","Farms",num(c.farm_count),"Census count")+stat("land","Land in farms",num(c.land_in_farms),"Acres in census scope")+stat("money","Production expenses",mm(c.production_expenses),"Historical county aggregate")+stat("leaf","Farms using cover crops",c.cover_crop_share+"%","Published, rounded share")+
@@ -124,18 +126,18 @@ function resultHTML(r){
 function askPage(){
   return '<div class="panel"><section class="card"><h2>Ask a governed question</h2><p class="muted">Questions resolve to supported public source metrics. Unsupported requests return insufficient evidence rather than guessing.</p>'+queryForm("ask-q","Ask about Walla Walla…","ask")+'<div id="ask-result" aria-live="polite"></div></section><section class="card"><h2>Try a question</h2>'+suggestions(questions,"ask")+'</section></div>';
 }
-function openAsk(q){go(1);ask(q)}
+function openAsk(q){if(page!==0)go(0);ask(q)}
 async function ask(q){
   if(!q.trim())return;
-  $("ask-q").value=q;let token=++seq;
-  $("ask-result").innerHTML='<p class="muted">Checking governed sources…</p>';
-  try{const r=await post("/ask",{question:q});if(page===1&&token===seq)$("ask-result").innerHTML=resultHTML(r)}
-  catch(e){if(page===1&&token===seq)$("ask-result").innerHTML='<p class="warning">Could not reach the service. Please retry.</p>'}
+  $("overview-q").value=q;let token=++seq;
+  $("ask-result").hidden=false;$("ask-result").innerHTML='<p class="muted">Checking governed sources…</p>';
+  try{const r=await post("/ask",{question:q});if(page===0&&token===seq)$("ask-result").innerHTML=resultHTML(r)}
+  catch(e){if(page===0&&token===seq)$("ask-result").innerHTML='<p class="warning">Could not reach the service. Please retry.</p>'}
 }
 function inspectCrop(i){
-  const r=data.crops[i];go(1);$("ask-q").value=r.label+" · mapped acres";let token=++seq;
+  const r=data.crops[i];$("ask-result").hidden=false;if(page!==0)go(0);$("overview-q").value=r.label+" · mapped acres";let token=++seq;
   $("ask-result").innerHTML='<p class="muted">Checking governed source…</p>';
-  post("/semantic/resolve",{metric_id:"regional.mapped_acres",crop:r.label}).then(v=>{if(page===1&&seq===token)$("ask-result").innerHTML=resultHTML(v)}).catch(()=>{if(page===1&&seq===token)$("ask-result").innerHTML='<p class="warning">Could not reach the service.</p>'});
+  post("/semantic/resolve",{metric_id:"regional.mapped_acres",crop:r.label}).then(v=>{if(page===0&&seq===token)$("ask-result").innerHTML=resultHTML(v)}).catch(()=>{if(page===0&&seq===token)$("ask-result").innerHTML='<p class="warning">Could not reach the service.</p>'});
 }
 function researchPage(){
   const c=data.census;

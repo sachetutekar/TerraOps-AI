@@ -33,4 +33,15 @@ def search_documents(question:str)->dict:
 def check_data()->dict:
     """Run read-only checks on the actual bundled data."""
     return run_checks()
+@app.tool()
+def prepare_public_answer(question:str)->dict:
+    """Read-only evidence retrieval and reconciliation for an investor-style public-data answer. No approval or publication."""
+    from workflow_evidence import retrieve, verify, draft
+    if not 1<=len(question.strip())<=280:
+        return {"status":"INVALID QUESTION"}
+    found=retrieve(question)
+    if not found: return {"status":"INSUFFICIENT EVIDENCE"}
+    checked=verify(found)
+    if not checked["passed"]: return {"status":"BLOCKED","verification":checked}
+    return {"status":"READY FOR HUMAN REVIEW","draft":draft(checked),"verification":checked}
 if __name__=='__main__': app.run(transport='stdio')

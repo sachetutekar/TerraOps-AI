@@ -1,3 +1,5 @@
 duckdb==2.0.1
 Flask==3.1.2
 gunicorn==23.0.0
+
+psycopg[binary]==3.2.13

@@ -32,6 +32,7 @@ def render():
         css = css.replace('fonts/'+font.name, 'data:font/ttf;base64,'+base64.b64encode(font.read_bytes()).decode())
     for marker, text in [('STYLE', css), ('LANDSCAPE', (UI/'landscape.js').read_text()),
                          ('APP', (UI/'app.js').read_text()),
+                         ('WORKFLOW', (UI/'workflows.js').read_text()),
                          ('DATA', json.dumps(dashboard()).replace('<', r'\u003c'))]:
         html = html.replace('/*'+marker+'*/', text)
     html = html.replace('/*ATLAS*/', json.dumps(enhanced(atlas_document())).replace('<', r'\u003c'))

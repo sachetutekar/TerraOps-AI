@@ -1000,3 +1000,30 @@ footer {
 .metric-filters label{display:grid;gap:6px;font-size:13px;font-weight:bold}
 .metric-filters select{padding:9px;border:1px solid #dbe3d8;background:white;border-radius:7px;max-width:230px}
 @media(max-width:700px){.scope-note{flex-wrap:wrap}.scope-note button{margin-left:0}.census-stats{grid-template-columns:1fr 1fr}.scope-note>div{flex:1}.inventory-table{max-height:350px}}
+
+/* Workflows retain the dashboard typography and quiet green palette. */
+.wf-launch .titlebar,.wf-detail .titlebar,.wf-policy .titlebar{flex-wrap:wrap;gap:10px}
+.wf-launch p{margin:8px 0 14px}
+.wf-form label,.wf-actions label,.wf-role label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+.wf-inputrow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.wf-inputrow input{flex:1;min-width:180px;padding:13px 14px;border:1px solid #cdd8cc;border-radius:9px;background:#fff}
+.wf-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wf-examples .btn{font-size:13px;white-space:normal;text-align:left}
+.wf-more{margin-top:12px}.wf-more summary,.wf-gaps summary,.wf-evidence summary{cursor:pointer;font-weight:700}
+.wf-notice:empty{display:none}.wf-notice{margin:12px 0 0!important;color:var(--green);font-weight:700}
+.wf-role{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:16px 0;border-radius:12px!important;padding:16px 22px!important}
+.wf-role select{padding:8px 28px 8px 10px;border:1px solid #cdd8cc;border-radius:8px;background:#fff}
+.wf-role small{flex:1;min-width:230px;color:var(--muted)}
+.wf-policy{margin-bottom:16px}.wf-progress{display:flex;gap:7px;margin:12px 0}.wf-progress i{height:8px;background:#e1e6da;flex:1;border-radius:4px}.wf-progress i.done{background:#4c885c}
+.wf-grid{display:grid;grid-template-columns:minmax(240px, .8fr) minmax(0,1.8fr);gap:16px;align-items:start}
+.wf-chip{font:700 12px DM,sans-serif;border-radius:99px;display:inline-block;padding:5px 10px;background:#eaf0e5;color:var(--green);white-space:nowrap}
+.wf-pending_review,.wf-blocked,.wf-REVIEW{background:#fff2d8;color:#8b571b}.wf-rejected{background:#fce8e4;color:#a83d30}.wf-approved,.wf-PASS{background:#e6f4e6;color:#286742}
+.wf-run{display:block;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;white-space:normal}.wf-run.selected{background:#eef3e9;border-color:#8fa98c}.wf-run>span{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}.wf-run small{font-size:11px;color:var(--muted)}
+.wf-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wf-detail h3{margin:16px 0 8px;font-size:17px}
+.wf-steps,.wf-history{list-style:none;padding:0;margin:16px 0}.wf-steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.wf-number{width:27px;height:27px;border-radius:50%;background:#eaf0e5;display:grid;place-items:center;font-weight:bold}.wf-steps li.done .wf-number{background:var(--green);color:#fff}.wf-steps p{font-size:13px;margin:5px 0;color:var(--muted)}
+.wf-evidence{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;overflow-wrap:anywhere}.wf-evidence h3{margin:0 0 10px}.wf-evidence p{margin:7px 0}.wf-evidence li{margin:10px 0}.wf-draft{background:#f3f7ed}.wf-big{font:34px Fraunces,Georgia,serif;color:var(--green)}
+.wf-actions{margin:16px 0}.wf-actions .wf-inputrow{margin-bottom:10px}.wf-alert,.wf-approved{padding:10px 12px;border-radius:8px}.wf-alert{background:#fff2d8;color:#8a5217}.wf-history li,.wf-gap{padding:11px 0;border-bottom:1px solid var(--line)}.wf-history p,.wf-gap p{margin:6px 0}.wf-gaps{margin-top:16px;overflow-wrap:anywhere}
+.wf-role small,.wf-list small,.wf-policy small,.wf-detail small{line-height:1.4}
+.wf-launch button:disabled,.wf-body button:disabled,#wf-body button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.wf-grid{grid-template-columns:1fr}.wf-role{align-items:flex-start}}
+@media(max-width:820px){nav{overflow-x:auto;justify-content:flex-start;gap:15px;scrollbar-width:thin}nav button{flex-shrink:0}}
