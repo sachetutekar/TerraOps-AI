@@ -4,11 +4,7 @@ Walla Walla County, Washington · Washington State Department of Agriculture, 20
 ## Start
 Open WallaWalla.html directly in a desktop browser. No server or API keys are needed. Try Wine grapes → Irrigation tab → Drip. Select a field to inspect the source and survey date. Reset restores all 8,785 records. The colors help locate groups. Use the filters and details to distinguish similar colors. Export CSV downloads the filtered attributes.
 
-For a local check in PyCharm, place this WallaWalla folder directly alongside app.py inside the TerraOps project. From that project root, with the existing virtual environment active:
-
-    python WallaWalla/check_fields.py
-
-This only reads the new Parquet file. It does not connect the map to the main app or change existing tests, portfolio, ledger or investor documents. The original TerraOps demo and its mismatch fixture are still synthetic. This atlas is a separate regional reference. Keep it isolated from fund metrics even if adding it to the navigation later.
+From the TerraOps project root, run `python WallaWalla/check_fields.py` to independently check the Parquet subset. The same inventory powers the public overview, metric tools and map.
 
 ## Reproduce
 Open 01_WSDA_Walla_Walla.ipynb in Google Colab on CPU, run all cells, and choose 2025WSDACropDistribution-gdb.zip (the original state archive) at the upload prompt. The Colab upload/download steps are optional for viewing the attached results. The notebook checks the input hash, validates a one-to-one ID join, repairs invalid geometry and writes the seven files inside wsda_walla_walla. Existing outputs are included. To rebuild the map after regeneration, place wsda_walla_walla next to build_map.py and run python build_map.py in a separate Python environment with geopandas, shapely and pyarrow installed. The bundled fonts are licensed under the adjacent SIL OFLs.

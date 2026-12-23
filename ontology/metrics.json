@@ -1,155 +1,12 @@
 {
-  "version": "0.4.0",
+  "version": "1.0.0",
   "metrics": [
-    {
-      "metric_id": "portfolio.managed_acres",
-      "label": "Managed acres",
-      "scope": "simulated_portfolio",
-      "unit": "acre",
-      "description": "Total managed farmland in the fictional portfolio.",
-      "formula": "SUM(farms.acres)",
-      "grain": "farm \u00d7 fund",
-      "source_ref": "data/farms.csv",
-      "period": "Q3 2026 \u00b7 as of 2026-09-30",
-      "limitations": "Synthetic data; all funds or the selected fund only.",
-      "aliases": [
-        "acres",
-        "managed acreage",
-        "total managed acres"
-      ],
-      "resolver_key": "acres"
-    },
-    {
-      "metric_id": "portfolio.certified_acres",
-      "label": "Certified organic acres",
-      "scope": "simulated_portfolio",
-      "unit": "acre",
-      "description": "Acres recorded as certified in the synthetic farm register.",
-      "formula": "SUM(farms.certified)",
-      "grain": "farm \u00d7 fund",
-      "source_ref": "data/farms.csv",
-      "period": "Q3 2026 \u00b7 as of 2026-09-30",
-      "limitations": "Synthetic data; all funds or the selected fund only. Transitioning acres are excluded.",
-      "aliases": [
-        "certified",
-        "certified organic acreage",
-        "organic acres"
-      ],
-      "resolver_key": "certified"
-    },
-    {
-      "metric_id": "portfolio.transition_acres",
-      "label": "Acres in transition",
-      "scope": "simulated_portfolio",
-      "unit": "acre",
-      "description": "Acres registered as transitioning to organic practices.",
-      "formula": "SUM(farms.transition)",
-      "grain": "farm \u00d7 fund",
-      "source_ref": "data/farms.csv",
-      "period": "Q3 2026 \u00b7 as of 2026-09-30",
-      "limitations": "Synthetic data; all funds or the selected fund only. These acres are not counted as certified.",
-      "aliases": [
-        "transition",
-        "transitioning acres",
-        "land in transition"
-      ],
-      "resolver_key": "transition"
-    },
-    {
-      "metric_id": "portfolio.farm_count",
-      "label": "Managed farm count",
-      "scope": "simulated_portfolio",
-      "unit": "count",
-      "description": "Number of farms in the synthetic farm register.",
-      "formula": "COUNT(farm rows)",
-      "grain": "farm \u00d7 fund",
-      "source_ref": "data/farms.csv",
-      "period": "Q3 2026 \u00b7 as of 2026-09-30",
-      "limitations": "Synthetic data; all funds or the selected fund only.",
-      "aliases": [
-        "farms",
-        "farm count",
-        "number of farms"
-      ],
-      "resolver_key": "farms"
-    },
-    {
-      "metric_id": "portfolio.revenue",
-      "label": "Operating revenue",
-      "scope": "simulated_portfolio",
-      "unit": "USD",
-      "description": "Sum of portfolio operating revenue in Q3.",
-      "formula": "SUM(ledger.revenue) \u00b7 months 2026-07 through 2026-09",
-      "grain": "fund \u00d7 month",
-      "source_ref": "data/ledger.csv",
-      "period": "2026 Q3 (July\u2013September)",
-      "limitations": "Synthetic data; all funds or the selected fund only.",
-      "aliases": [
-        "revenue",
-        "quarterly revenue",
-        "q3 revenue"
-      ],
-      "resolver_key": "revenue"
-    },
-    {
-      "metric_id": "portfolio.expenses",
-      "label": "Operating expenses",
-      "scope": "simulated_portfolio",
-      "unit": "USD",
-      "description": "Sum of portfolio operating expenses in Q3.",
-      "formula": "SUM(ledger.expenses) \u00b7 months 2026-07 through 2026-09",
-      "grain": "fund \u00d7 month",
-      "source_ref": "data/ledger.csv",
-      "period": "2026 Q3 (July\u2013September)",
-      "limitations": "Synthetic data; all funds or the selected fund only.",
-      "aliases": [
-        "expenses",
-        "operating expenses",
-        "q3 expenses"
-      ],
-      "resolver_key": "expenses"
-    },
-    {
-      "metric_id": "portfolio.noi",
-      "label": "Net operating income",
-      "scope": "simulated_portfolio",
-      "unit": "USD",
-      "description": "Operating revenue less operating expenses in Q3.",
-      "formula": "revenue \u2212 expenses",
-      "grain": "fund \u00d7 quarter",
-      "source_ref": "data/ledger.csv",
-      "period": "2026 Q3 (July\u2013September)",
-      "limitations": "Synthetic data; all funds or the selected fund only. Not equivalent to Census net cash farm income.",
-      "aliases": [
-        "noi",
-        "net operating income"
-      ],
-      "resolver_key": "noi"
-    },
-    {
-      "metric_id": "portfolio.certified_share",
-      "label": "Certified organic share",
-      "scope": "simulated_portfolio",
-      "unit": "percent",
-      "description": "Share of managed land recorded as certified organic.",
-      "formula": "100 \u00d7 certified_acres \u00f7 managed_acres",
-      "grain": "fund \u00d7 snapshot",
-      "source_ref": "data/farms.csv",
-      "period": "Q3 2026 \u00b7 as of 2026-09-30",
-      "limitations": "Synthetic data; all funds or the selected fund only.",
-      "aliases": [
-        "certified share",
-        "organic share",
-        "percent certified"
-      ],
-      "resolver_key": "certified_share"
-    },
     {
       "metric_id": "regional.mapped_acres",
       "label": "WSDA mapped acres",
       "scope": "public_regional",
       "unit": "acre",
-      "description": "Summed WSDA ExactAcres for matching regional land-use records.",
+      "description": "Sum of source ExactAcres across matching records. Includes conservation, fallow and other classifications; not a dissolved land area.",
       "formula": "SUM(ExactAcres), rounded to 2 decimals",
       "grain": "WSDA land-use record \u00b7 optional crop/irrigation/year filters",
       "source_ref": "WallaWalla/wsda_walla_walla/inventory.parquet",
@@ -213,7 +70,7 @@
       "grain": "county \u00d7 2022 census",
       "source_ref": "USDA NASS county profile p. 1",
       "period": "USDA Census of Agriculture 2022",
-      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source notes transcribed from the public report, whose PDF URL may be unavailable.",
+      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source figures transcribed from the published county profile.",
       "aliases": [
         "farms",
         "farm count",
@@ -232,7 +89,7 @@
       "grain": "county \u00d7 2022 census",
       "source_ref": "USDA NASS county profile p. 1",
       "period": "USDA Census of Agriculture 2022",
-      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source notes transcribed from the public report, whose PDF URL may be unavailable.",
+      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source figures transcribed from the published county profile.",
       "aliases": [
         "acres",
         "land in farms",
@@ -252,7 +109,7 @@
       "grain": "county \u00d7 2022 census",
       "source_ref": "USDA NASS county profile p. 1",
       "period": "USDA Census of Agriculture 2022",
-      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source notes transcribed from the public report, whose PDF URL may be unavailable.",
+      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source figures transcribed from the published county profile.",
       "aliases": [
         "agricultural product sales",
         "market value of products sold",
@@ -272,7 +129,7 @@
       "grain": "county \u00d7 2022 census",
       "source_ref": "USDA NASS county profile p. 1",
       "period": "USDA Census of Agriculture 2022",
-      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source notes transcribed from the public report, whose PDF URL may be unavailable. Percentage of farms, not acreage.",
+      "limitations": "County Census reporting scope differs from WSDA mapped inventory. Historical figures, not current estimates; source figures transcribed from the published county profile. Percentage of farms, not acreage.",
       "aliases": [
         "cover crop share",
         "cover crops",

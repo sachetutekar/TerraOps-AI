@@ -1,0 +1,20 @@
+{
+  "source": "USDA NASS · 2022 Census of Agriculture, Walla Walla County profile",
+  "source_url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Washington/cp53071.pdf#page=1",
+  "period": "2022",
+  "farm_count": 894,
+  "land_in_farms": 713416,
+  "product_sales": 778562000,
+  "production_expenses": 623568000,
+  "net_cash_farm_income": 192508000,
+  "cover_crop_share": 7,
+  "no_till_share": 18,
+  "reduced_till_share": 15,
+  "intensive_till_share": 17,
+  "irrigated_acres": 88624,
+  "cropland": 579774,
+  "pastureland": 94312,
+  "woodland": 8905,
+  "other_land": 30425,
+  "limitations": "Historical county aggregates, not current farm-level records. Census scope differs from the WSDA mapped inventory. Percentages are published rounded values."
+}

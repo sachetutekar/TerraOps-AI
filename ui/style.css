@@ -967,9 +967,36 @@ footer {
 
 #atlas-frame { display:block; width:100%; height:1150px; border:0; }
 #atlas {background:#f6f6ef}
-#nav button[data-page="4"] { order:0 }
-#nav button[data-page="2"], #nav button[data-page="3"] {order:1}
 @media(max-width:970px){nav{gap:14px}.tools{gap:7px}.tools .avatar{display:none}.brand{font-size:21px}nav button{font-size:13px}}
 @media(max-width:820px){header{flex-wrap:wrap;height:auto;padding-top:10px;gap:5px}nav{order:3;width:100%;height:45px;justify-content:space-between;gap:4px}nav button{font-size:13px}}
 @media(max-width:540px){nav button svg{display:none}nav button{font-size:12px;gap:2px}nav b{font-size:10px;padding:2px 5px}}
 @media(max-width:370px){nav button{font-size:11px}nav b{display:none}}
+
+/* Regional dashboard, preserving the original TerraOps palette and illustration. */
+[hidden]{display:none!important}
+.source-link{color:var(--green);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.crop-chart{display:grid;gap:15px;margin:20px 0}
+.chart-row{display:grid;gap:8px;font-size:13px}
+.chart-row strong{font-size:13px}
+.chart-track{height:9px;border-radius:7px;background:#edf0e8;overflow:hidden}
+.chart-track span{height:100%;display:block;border-radius:7px}
+.scope-note{margin:19px 0;padding:16px 20px;display:flex;gap:12px;align-items:center;background:#eef3e8;border:1px solid #dbe4d3;border-radius:14px;font-size:13px;color:#405d45}
+.scope-note .symbol{flex:none}.scope-note button{margin-left:auto;flex:none;color:var(--green)}
+.inventory-table{max-height:440px;overflow:auto}
+.inventory-table th{position:sticky;top:0;background:white;font-weight:700}
+.inventory-table td:last-child .bar{max-width:140px;margin-left:auto}
+.census-panel{margin-top:20px;margin-bottom:18px}
+.census-stats{margin-top:16px}
+.census-stats .stat{box-shadow:none;background:#f2f5ed;padding:16px;border-radius:12px}
+.census-stats .big{font-size:clamp(26px,2.5vw,35px)}
+.answer-block{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.evidence{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:#fcfdf9}
+.check-result{display:flex;gap:12px;align-items:center;background:#edf4e7;padding:15px;border-radius:12px;margin:12px 0}
+.check-result strong{font-size:19px}
+.check-row{display:flex;align-items:center;gap:15px;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.check-row p{margin:5px 0 0}
+.check-badge{border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.check-badge.pass{background:#e7f0e2;color:#276343}.check-badge.review{background:#fff0d6;color:#925414}
+.metric-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+.metric-filters label{display:grid;gap:6px;font-size:13px;font-weight:bold}
+.metric-filters select{padding:9px;border:1px solid #dbe3d8;background:white;border-radius:7px;max-width:230px}
+@media(max-width:700px){.scope-note{flex-wrap:wrap}.scope-note button{margin-left:0}.census-stats{grid-template-columns:1fr 1fr}.scope-note>div{flex:1}.inventory-table{max-height:350px}}

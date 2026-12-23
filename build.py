@@ -2,7 +2,8 @@
 import base64
 import json
 from pathlib import Path
-from warehouse import load
+from terra_semantic import dashboard
+from atlas import enhanced
 
 UI = Path(__file__).resolve().parent / 'ui'
 
@@ -31,9 +32,9 @@ def render():
         css = css.replace('fonts/'+font.name, 'data:font/ttf;base64,'+base64.b64encode(font.read_bytes()).decode())
     for marker, text in [('STYLE', css), ('LANDSCAPE', (UI/'landscape.js').read_text()),
                          ('APP', (UI/'app.js').read_text()),
-                         ('DATA', json.dumps(load()).replace('<', r'\u003c'))]:
+                         ('DATA', json.dumps(dashboard()).replace('<', r'\u003c'))]:
         html = html.replace('/*'+marker+'*/', text)
-    html = html.replace('/*ATLAS*/', json.dumps(atlas_document()).replace('<', r'\u003c'))
+    html = html.replace('/*ATLAS*/', json.dumps(enhanced(atlas_document())).replace('<', r'\u003c'))
     licenses = '\n'.join(p.read_text() for p in sorted((UI/'fonts').glob('*.txt')))
     return html.replace('</head>', '<!--'+licenses.replace('--', '—')+'--></head>')
 

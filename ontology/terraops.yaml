@@ -1,8 +1,8 @@
 id: https://example.org/terraops/ontology
 name: terraops
 title: TerraOps metric ontology
-description: Canonical metric vocabulary for simulated portfolio, public regional field inventory and public agricultural census evidence.
-version: "0.4.0"
+description: Canonical metric vocabulary for public regional field inventory and public agricultural census evidence.
+version: "1.0.0"
 prefixes:
   linkml: https://w3id.org/linkml/
   terra: https://example.org/terraops/ontology/
@@ -13,8 +13,6 @@ imports:
 enums:
   MetricScope:
     permissible_values:
-      simulated_portfolio:
-        description: Fictional TerraHarvest portfolio, scoped to all funds or one of three funds.
       public_regional:
         description: WSDA land-use inventory for Walla Walla County.
       public_census:
@@ -42,7 +40,7 @@ classes:
     attributes:
       metric_id:
         identifier: true
-        pattern: '^(portfolio|regional|census)\.[a-z_]+$'
+        pattern: '^(regional|census)\.[a-z_]+$'
       label:
         required: true
       scope:
@@ -88,9 +86,5 @@ classes:
         required: true
       source_ref:
         required: true
-      fund:
-        range: integer
-        minimum_value: 0
-        maximum_value: 3
       catalog_version:
         required: true

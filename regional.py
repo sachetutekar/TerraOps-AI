@@ -1,4 +1,4 @@
-"""Read-only DuckDB access to WSDA. No joins to the fictional fund warehouse."""
+"""Read-only DuckDB access to the public WSDA inventory."""
 from pathlib import Path
 import duckdb
 
@@ -8,7 +8,7 @@ ORIGIN = {
     'scope': 'Walla Walla County, Washington · regional land-use records',
     'source': 'WSDA 2025 Crop Distribution · WSDACrop_2025 + WSDACrop',
     'source_url': 'https://agr.wa.gov/departments/land-and-water/natural-resources/agricultural-land-use',
-    'limits': 'Survey dates vary. No ownership, fund, organic status or water volume is established.',
+    'limits': 'Survey dates vary. No ownership, organic certification or measured water volume is established.',
 }
 
 

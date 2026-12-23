@@ -1,4 +1,4 @@
-// Runs inside the regional map only. Its filter state is independent of the portfolio.
+// Runs inside the regional map only. Filters apply only to the WSDA inventory.
 const opts=document.createElement('div');
 opts.className='coverage';
 opts.innerHTML='<label><input type="checkbox" id="mixed"> Include mixed methods</label><span id="method-note"></span>';

@@ -1,44 +1,36 @@
-"""Optional read-only local MCP interface, uses stdio."""
+"""Read-only MCP interface to the public agricultural sources."""
 from mcp.server.fastmcp import FastMCP
 from regional import summarize, field_by_id
-from warehouse import get_metric, reconcile, load
-
-app = FastMCP('TerraOps')
-
-
+from terra_semantic import CAT, define, resolve
+from terra_research import research
+from data_checks import run_checks
+app=FastMCP('TerraOps')
 @app.tool()
-def metric(name: str, fund: int = 0) -> dict:
-    """Fictional portfolio only. Look up acres, certified, transition, farms, revenue, expenses or noi. Fund 0 means all."""
-    return get_metric(name, fund)
-
-
+def regional_summary(crop: str='', irrigation: str='', survey_year: int|None=None, include_mixed: bool=False)->dict:
+    """Aggregate WSDA records and source acreage, with optional exact label/date filters."""
+    return summarize(crop,irrigation,survey_year,include_mixed)
 @app.tool()
-def check_investor_letter() -> dict:
-    """Compare certified acres in the Q3 investor letter to the farm register. HOLD prevents release."""
-    return reconcile()
-
-
-@app.tool()
-def investor_letter() -> str:
-    """Read the synthetic portfolio investor letter, Q3 2026 page 2."""
-    return load()['letter']
-
-
-
-@app.tool()
-def regional_summary(crop: str = '', irrigation: str = '', survey_year: int | None = None,
-                     include_mixed: bool = False) -> dict:
-    """WSDA Walla Walla County only. For wine grapes use crop='Grape, Wine'. Use irrigation='Drip'
-    with include_mixed=False for exact labels, True for combinations. Omit filters for all.
-    Survey year means last survey. Never attribute these records to an investment fund."""
-    return summarize(crop, irrigation, survey_year, include_mixed)
-
-
-@app.tool()
-def regional_field(wsda_id: int) -> dict:
-    """Inspect a regional WSDA record ID from the atlas. Returns no ownership data."""
+def regional_field(wsda_id:int)->dict:
+    """Inspect the public observation for one WSDA ID."""
     return field_by_id(wsda_id)
-
-
-if __name__ == '__main__':
-    app.run(transport='stdio')
+@app.tool()
+def metric_catalog()->dict:
+    """List canonical definitions and source scopes."""
+    return CAT
+@app.tool()
+def define_metric(term:str)->dict:
+    """Resolve a canonical term; ambiguous aliases return choices."""
+    return define(term)
+@app.tool()
+def resolve_metric(metric_id:str,crop:str='',irrigation:str='',survey_year:int|None=None,include_mixed:bool=False)->dict:
+    """Resolve a canonical metric with source, period, units and limitations."""
+    return resolve(metric_id,crop,irrigation,survey_year,include_mixed)
+@app.tool()
+def search_documents(question:str)->dict:
+    """Retrieve related curated public source notes, not generated claims."""
+    return research(question)
+@app.tool()
+def check_data()->dict:
+    """Run read-only checks on the actual bundled data."""
+    return run_checks()
+if __name__=='__main__': app.run(transport='stdio')
