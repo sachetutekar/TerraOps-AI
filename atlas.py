@@ -54,29 +54,61 @@ function marker(){
  ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.stroke();
  ctx.fillRect(x+9,y-11,48,22);ctx.fillStyle='white';ctx.font='bold 12px DM';ctx.fillText('KALW',x+14,y+4);ctx.restore();
 }
+let weatherReading=null, lastWeatherCheck=null, lastWeatherAttempt=0, weatherBusy=false, weatherFailed=false;
+function weatherTime(d){
+ return d.toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+}
+function renderWeather(){
+ if(!weatherReading){
+  $('wx').textContent=weatherBusy?'Checking latest observation…':'Observation unavailable';
+  $('wx-observed').textContent='';
+ }else{
+  const age=Math.max(0,Math.floor((Date.now()-weatherReading.date.getTime())/60000));
+  const ageText=age<1?'Less than 1 min old':age<60?age+' min old':Math.floor(age/60)+'h '+(age%60)+'m old';
+  $('wx').textContent=weatherReading.temperature+'°F · '+weatherReading.description;
+  $('wx-observed').textContent='Observed '+weatherTime(weatherReading.date)+' · '+ageText+(age>=120?' · Older observation':'');
+ }
+ $('wx-checked').textContent=lastWeatherCheck?'Last successful check: '+weatherTime(lastWeatherCheck):'No successful check yet';
+ $('wx-state').textContent=weatherBusy?'Checking NWS…':weatherFailed?(weatherReading?'Refresh failed · showing last observation':'Fetch failed · retry available'):'';
+ $('wx-refresh').disabled=weatherBusy;
+ $('wx-refresh').textContent=weatherBusy?'Checking…':'Refresh ↻';
+}
 async function weather(){
- if(document.hidden)return;
+ if(document.hidden||weatherBusy)return;
+ weatherBusy=true;lastWeatherAttempt=Date.now();renderWeather();
  try{
- const r=await fetch('https://api.weather.gov/stations/KALW/observations/latest',{signal:AbortSignal.timeout(12000)});
- if(!r.ok)throw Error();
- const data=await r.json(),p=data.properties,d=new Date(p.timestamp),c=p.temperature.value;
- if(!Number.isFinite(c)||!Number.isFinite(+d)||!p.temperature.unitCode.endsWith('degC'))throw Error();
- station=data.geometry.coordinates;
- $('wx').textContent=(Date.now()-d>7200000?'Older reading · ':'')+Math.round(c*1.8+32)+'°F · '+(p.textDescription||'Observed')+' · '+d.toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
- redraw();
- }catch(e){station=null;$('wx').textContent='Observation unavailable · retry in 10 min';redraw()}
+  const r=await fetch('https://api.weather.gov/stations/KALW/observations/latest',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('NWS unavailable');
+  const data=await r.json(),p=data.properties,d=new Date(p.timestamp),c=p.temperature?.value;
+  if(!Number.isFinite(c)||!p.timestamp||!Number.isFinite(+d)||!p.temperature?.unitCode?.endsWith('degC'))throw Error('Missing observation');
+  // A successful fetch can return the same observation. Do not reset its timestamp.
+  if(!weatherReading||d>=weatherReading.date){
+   weatherReading={date:d,temperature:Math.round(c*1.8+32),description:p.textDescription||'Observed'};
+   const coords=data.geometry?.coordinates;
+   if(Array.isArray(coords)&&coords.length>=2&&coords.slice(0,2).every(Number.isFinite))station=coords;
+  }
+  lastWeatherCheck=new Date();weatherFailed=false;redraw();
+ }catch(e){weatherFailed=true;}
+ finally{weatherBusy=false;renderWeather();}
 }
 $('basemap').onchange=()=>{tileEpoch++;failures=0;for(const [k,img] of tiles)if(img.complete&&!img.naturalWidth)tiles.delete(k);$('tile-status').textContent=$('basemap').value==='fields'?'WSDA field survey map.':'';draw()};
 $('opacity').oninput=redraw;
-weather();setInterval(weather,600000);
+$('wx-refresh').onclick=weather;
+weather();setInterval(weather,600000);setInterval(renderWeather,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastWeatherAttempt>=600000)weather();});
 """
 BAR = """
 <div style="background:#173e32;color:white;padding:14px 18px;display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;border-radius:16px;margin:0 0 18px;font-size:14px">
-<div style="flex:1 1 260px"><a style="color:#d9edaa;font-weight:700" target="_blank" rel="noopener" href="https://www.weather.gov/wrh/timeseries?site=KALW">Walla Walla airport · NWS ↗</a>
-<div id="wx" role="status" style="margin-top:4px">Checking latest observation…</div></div>
+<div style="flex:1 1 360px;min-width:0">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a style="color:#d9edaa;font-weight:700" target="_blank" rel="noopener" href="https://www.weather.gov/wrh/timeseries?site=KALW">Walla Walla airport · NWS ↗</a>
+<button id="wx-refresh" type="button" style="color:#173e32;background:#d9edaa;border:1px solid #d9edaa;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">Refresh ↻</button></div>
+<div id="wx" style="font-size:17px;font-weight:700;margin-top:7px">Checking latest observation…</div>
+<div id="wx-observed" style="font-size:12px;margin-top:3px;color:#e0ebdf"></div>
+<div id="wx-checked" style="font-size:12px;margin-top:3px;color:#e0ebdf"></div>
+<div id="wx-state" role="status" style="font-size:12px;color:#f5dfa7"></div></div>
 <label style="color:white;display:flex;gap:8px;align-items:center">Basemap <select id="basemap" style="padding:8px 10px;border-radius:8px;color:#173e32;background:white;border:0"><option value="topo">USGS Topo</option><option value="imagery">Aerial imagery</option><option value="fields">Fields only</option></select></label>
 <label style="color:white">Field opacity <input style="vertical-align:middle;accent-color:#cfe99e;width:105px" type="range" min="10" max="100" value="58" id="opacity"></label></div>
-<div style="font-size:13px;margin-bottom:13px">WSDA 2025 inventory · Last survey varies by field. Airport weather updates every 10 minutes when available. <span id="tile-status" role="status"></span></div>
+<div style="font-size:13px;margin-bottom:13px">WSDA 2025 inventory · Last survey varies by field. Checks NWS every 10 minutes. Observation times depend on station reporting. <span id="tile-status" role="status"></span></div>
 """
 CREDIT = """<div style="position:absolute;bottom:0;right:0;background:#fffffff2;padding:3px 6px;font-size:11px;z-index:4"><span id="network"></span> · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener" style="color:#164b39">Map services: USGS National Geospatial Program</a></div>"""
 
