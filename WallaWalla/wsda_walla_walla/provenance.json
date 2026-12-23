@@ -1,0 +1,33 @@
+{
+  "source": "2025WSDACropDistribution-gdb.zip",
+  "sha256": "2e82d00a0cb654d40577b94701bcb40113377daeb168f31863060623f005f2a9",
+  "layer": "WSDACrop_2025",
+  "table": "WSDACrop",
+  "where": "County = 'Walla Walla'",
+  "source_url": "https://agr.wa.gov/departments/land-and-water/natural-resources/agricultural-land-use",
+  "state_records": 222520,
+  "matched_records": 8785,
+  "survey_2025": 3026,
+  "summed_exact_acres": 596889.7089758603,
+  "repaired": 111,
+  "web_repaired": 3,
+  "invalid_remaining": 0,
+  "join_fields_checked": [
+    "Acres",
+    "Irrigation",
+    "InitialSurveyDate",
+    "LastSurveyDate",
+    "DataSource",
+    "County",
+    "CoverCrop",
+    "ExactAcres",
+    "DoubleCrop",
+    "CropGroup",
+    "Shape_Length",
+    "Shape_Area"
+  ],
+  "crs": "EPSG:2856",
+  "web_crs": "EPSG:4326",
+  "area_note": "Sum of reported ExactAcres, including developed and conservation categories. Not a union or ownership total.",
+  "scope_note": "County attribute filter. Survey dates vary. No private holdings, organic certification or metered use inferred."
+}

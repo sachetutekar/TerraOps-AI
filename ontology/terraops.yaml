@@ -1,0 +1,96 @@
+id: https://example.org/terraops/ontology
+name: terraops
+title: TerraOps metric ontology
+description: Canonical metric vocabulary for simulated portfolio, public regional field inventory and public agricultural census evidence.
+version: "0.4.0"
+prefixes:
+  linkml: https://w3id.org/linkml/
+  terra: https://example.org/terraops/ontology/
+default_prefix: terra
+default_range: string
+imports:
+  - linkml:types
+enums:
+  MetricScope:
+    permissible_values:
+      simulated_portfolio:
+        description: Fictional TerraHarvest portfolio, scoped to all funds or one of three funds.
+      public_regional:
+        description: WSDA land-use inventory for Walla Walla County.
+      public_census:
+        description: USDA NASS 2022 county Census of Agriculture.
+  MetricUnit:
+    permissible_values:
+      acre:
+      USD:
+      count:
+      percent:
+classes:
+  MetricCatalog:
+    tree_root: true
+    attributes:
+      version:
+        range: string
+        required: true
+      metrics:
+        range: MetricDefinition
+        multivalued: true
+        inlined_as_list: true
+        required: true
+  MetricDefinition:
+    description: Governed definition, source scope and calculation contract for an individual business term.
+    attributes:
+      metric_id:
+        identifier: true
+        pattern: '^(portfolio|regional|census)\.[a-z_]+$'
+      label:
+        required: true
+      scope:
+        range: MetricScope
+        required: true
+      unit:
+        range: MetricUnit
+        required: true
+      description:
+        required: true
+      formula:
+        required: true
+      grain:
+        required: true
+      source_ref:
+        required: true
+      source_url:
+        range: uri
+      period:
+        required: true
+      limitations:
+        required: true
+      aliases:
+        multivalued: true
+        required: true
+      resolver_key:
+        required: true
+  MetricObservation:
+    description: Numerical result with canonical metric identity and explicit reporting scope.
+    attributes:
+      metric_id:
+        required: true
+      scope:
+        range: MetricScope
+        required: true
+      unit:
+        range: MetricUnit
+        required: true
+      value:
+        range: float
+        required: true
+      period:
+        required: true
+      source_ref:
+        required: true
+      fund:
+        range: integer
+        minimum_value: 0
+        maximum_value: 3
+      catalog_version:
+        required: true
