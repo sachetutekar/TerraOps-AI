@@ -1,7 +1,7 @@
 # TerraOps AI
 **A Governed Agentic Operating System for Regenerative Agriculture**
 
-Independent portfolio prototype by Sachet Utekar. Designed around investor-response reliability, agricultural intelligence and supervised workflows. Not affiliated with Farmland LP, WSDA or USDA. All TerraHarvest Capital portfolio records are fictional.
+Independent portfolio prototype by Sachet Sandeep Utekar. Designed around investor-response reliability, agricultural intelligence and supervised workflows.
 
 ## Try the demo
 Start with **Portfolio → Ask Terra → Reviews**. The key scenario is a Q3 investor letter reporting 8,450 certified organic acres while the governed farm register totals 8,270. The 180-acre discrepancy forces a HOLD. Follow the simulated correction workflow from Investor Relations to Farm Operations to Finance; only a separately reviewed statement can be exported. The original letter is never changed or released.
