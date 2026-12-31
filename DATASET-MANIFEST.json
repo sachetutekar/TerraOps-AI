@@ -1,0 +1,50 @@
+[
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/CropType_summary.csv",
+    "bytes": 2412,
+    "sha256": "9e8f05acacc3da9c716481934c155dae3e03bba9a9edae8fee0491afdd831211"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/Irrigation_summary.csv",
+    "bytes": 1039,
+    "sha256": "f2ec90c5b79e2aca64e006907b18ef28b08bfa75791248b2d23e8ef58fde42a1"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/fields.geojson",
+    "bytes": 7246410,
+    "sha256": "3f873a67ae0529ab1890740a915790b8322e3b3ce445dfa9d872fb22e931c92e"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/inventory.parquet",
+    "bytes": 206394,
+    "sha256": "e57aa5d14ccd74799513a908a3bd76d57767769d3c64c354adf7218e5438a558"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/provenance.json",
+    "bytes": 1064,
+    "sha256": "e8c8b63d2d99710b1e32059d285f36cebd36ef63c03e835c04eb4c6f7778e5fc"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "WallaWalla/wsda_walla_walla/survey_year_summary.csv",
+    "bytes": 511,
+    "sha256": "645d76e8f1546de9d8aefe73700a76166af412013b45ed3448c3d000163d4be7"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "data/census_2022.json",
+    "bytes": 792,
+    "sha256": "1faa8e5de304d6db662b2e279aaa79bf19fe0c420892e950156e696df1f2c485"
+  },
+  {
+    "archive": "Datasets-01.zip",
+    "original_path": "data/census_evidence.json",
+    "bytes": 819,
+    "sha256": "412c4ac9f12ceae2364dd16b59003b1c1fb5e2e7fce6e62e509b5a968e6db0d9"
+  }
+]
